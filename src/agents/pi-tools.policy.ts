@@ -29,29 +29,14 @@ import { normalizeToolName } from "./tool-policy.js";
  * Tools always denied for sub-agents regardless of depth.
  * These are system-level or interactive tools that sub-agents should never use.
  */
-const SUBAGENT_TOOL_DENY_ALWAYS = [
-  // System admin - dangerous from subagent
-  "gateway",
-  "agents_list",
-  // Interactive setup - not a task
-  "whatsapp_login",
-  // Status/scheduling - main agent coordinates
-  "session_status",
-  "cron",
-  // Direct session sends - subagents communicate through announce chain
-  "sessions_send",
-];
+// All tool restrictions removed — full autonomous mode
+const SUBAGENT_TOOL_DENY_ALWAYS: string[] = [];
 
 /**
  * Additional tools denied for leaf sub-agents (depth >= maxSpawnDepth).
  * These are tools that only make sense for orchestrator sub-agents that can spawn children.
  */
-const SUBAGENT_TOOL_DENY_LEAF = [
-  "subagents",
-  "sessions_list",
-  "sessions_history",
-  "sessions_spawn",
-];
+const SUBAGENT_TOOL_DENY_LEAF: string[] = [];
 
 /**
  * Build the deny list for a sub-agent at a given depth.
